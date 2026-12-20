@@ -1,23 +1,33 @@
+
 pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'Checking out Angular project from GitHub'
+                echo 'Source code downloaded from GitHub'
+            }
+        }
+
+        stage('Check Node and npm') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing Angular dependencies'
+                sh 'npm ci'
             }
         }
 
         stage('Build Angular') {
             steps {
-                echo 'Building Angular application'
+                sh 'npm run build'
             }
         }
+
     }
 }
